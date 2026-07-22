@@ -17,7 +17,7 @@ from openai import OpenAI
 # to local Ollama.
 # ---------------------------------------------------------------------------
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_MODEL   = os.getenv("GROQ_MODEL", "llama3-8b-8192")
+GROQ_MODEL   = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
 OLLAMA_URL   = os.getenv("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:1.5b")
 
@@ -57,20 +57,14 @@ def _ai_json(prompt: str, json_schema: dict) -> dict:
 
 app = FastAPI(title="Conversational BI Tool API")
 
-_ALLOW_ORIGINS = [
-    "http://localhost:5173",
-    "http://localhost:3000",
-    os.getenv("FRONTEND_URL", ""),   # set this on Railway to your Vercel URL
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o for o in _ALLOW_ORIGINS if o],
-    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_origins=["http://localhost:5173", "http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 datasets = {}
 
