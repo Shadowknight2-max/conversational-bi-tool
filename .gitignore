@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.xlsx
+*.csv
+ollama.log
+ollama_err.log
+OllamaSetup.exe
+PortableGit.exe
+PortableGit/
